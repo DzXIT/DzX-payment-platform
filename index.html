@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Payment DzX</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay muted loop id="bgVideo">
+        <source src="https://files.catbox.moe/dj3qwj.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Audio untuk efek suara -->
+    <audio id="clickSound" src="https://files.catbox.moe/r8kjxu.mp3"></audio>
+    
+    <!-- Halaman 1: Welcome -->
+    <div id="clip1" class="clip active">
+        <div class="container">
+            <div class="logo">
+                <img src="https://files.catbox.moe/lyk1c1.png" alt="DzX Logo">
+            </div>
+            <div class="welcome-text">
+                <h1 class="gradient-text">WELCOME</h1>
+                <h2 class="gradient-text">to web payment DzX</h2>
+            </div>
+            <div class="next-btn">
+                <button onclick="showClip(2)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman 2: Info & Panduan -->
+    <div id="clip2" class="clip">
+        <div class="container">
+            <div class="header">
+                <div class="logo-name">
+                    <img src="https://files.catbox.moe/lyk1c1.png" alt="DzX Logo">
+                    <div>
+                        <h2>DzX Modz <i class="fas fa-check-circle verified"></i></h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <p class="tagline">Payment digital terlengkap dan terbaik</p>
+                <p class="sub-tagline">Proses cepat dan aman</p>
+                
+                <button class="open-btn" onclick="playSoundAndShowClip(3)">
+                    Open All Payment
+                </button>
+                
+                <div class="guide-section">
+                    <h3>Panduan Cara Transfer</h3>
+                    <ol>
+                        <li>Pilih metode pembayaran yang tersedia</li>
+                        <li>Salin nomor atau scan QRIS yang diberikan</li>
+                        <li>Lakukan transfer sesuai nominal yang diminta</li>
+                        <li>Screenshot bukti transfer dan kirim ke admin</li>
+                        <li>Tunggu konfirmasi dari admin</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>&copy; DzX Modz - 2025 || Platform pembayaran terbaik</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman 3: All Payment -->
+    <div id="clip3" class="clip">
+        <div class="container">
+            <div class="header">
+                <div class="logo-name">
+                    <img src="https://files.catbox.moe/lyk1c1.png" alt="DzX Logo">
+                    <div>
+                        <h2>DzX Modz <i class="fas fa-check-circle verified"></i></h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Info Contact DzX</h3>
+                <div class="contact-links">
+                    <a href="https://wa.me/62882006164047" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://t.me/dzzsett" target="_blank">
+                        <i class="fab fa-telegram"></i> Telegram
+                    </a>
+                    <a href="https://www.tiktok.com/@dzzxiterz1" target="_blank">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                </div>
+            </div>
+            
+            <div class="payment-methods">
+                <h3>All Payment</h3>
+                
+                <!-- DANA -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <i class="fab fa-cc-dana"></i>
+                        <span>DANA</span>
+                    </div>
+                    <div class="payment-details">
+                        <p class="hidden-number" id="dana-number">081935928562</p>
+                        <p>A/N: DIMAS</p>
+                        <button class="reveal-btn" onclick="toggleNumber('dana-number')">
+                            Click Untuk melihat no dana
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- GOPAY -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <i class="fas fa-wallet"></i>
+                        <span>GOPAY</span>
+                    </div>
+                    <div class="payment-details">
+                        <p class="hidden-number" id="gopay-number">081935928562</p>
+                        <p>A/N: DIMAS</p>
+                        <button class="reveal-btn" onclick="toggleNumber('gopay-number')">
+                            Click Untuk melihat no gopay
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- QRIS -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QRIS</span>
+                    </div>
+                    <div class="payment-details">
+                        <div class="qris-container">
+                            <img src="https://files.catbox.moe/w29d19.jpg" alt="QRIS" class="qris-image" onclick="toggleQrisSize()">
+                        </div>
+                        <p>A/N: JAYA CELL</p>
+                        <button class="reveal-btn" onclick="toggleQrisSize()">
+                            Click Untuk melihat qris
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning">
+                <p><i class="fas fa-exclamation-triangle"></i> PERINGATAN PENTING!</p>
+                <p>SETELAH MELAKUKAN TRANSFER DIWAJIBKAN SCREENSHOT BUKTI PEMBAYARAN AGAR SAMA SAMA AMAN</p>
+            </div>
+            
+            <div class="footer">
+                <p>&copy; DzX Modz - 2025 || Platform pembayaran terbaik</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk QRIS -->
+    <div id="qrisModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage" src="https://files.catbox.moe/w29d19.jpg" alt="QRIS">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
